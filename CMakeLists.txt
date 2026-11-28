@@ -17,3 +17,5 @@ if(DOXYGEN_FOUND)
     add_custom_target(docs COMMAND ${DOXYGEN_EXECUTABLE} Doxyfile
         WORKING_DIRECTORY ${CMAKE_SOURCE_DIR} COMMENT "Generating Doxygen documentation")
 endif()
+add_executable(library_web src/web_bridge.cpp)
+target_link_libraries(library_web PRIVATE library)
